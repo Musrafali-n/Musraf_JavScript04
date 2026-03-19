@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+
+//  Section 1: Basic Functions
+
+// Task 1
+function hello() {
+  console.log("Hello World");
+}
+hello();
+
+// Task 2
+function welcome(name) {
+  console.log(`Welcome ${name}`);
+}
+welcome("John");
+
+// Task 3
+function add(a, b) {
+  return a + b;
+}
+console.log(add(2, 3));
+
+// Task 4
+function isEven(num) {
+  return num % 2 === 0 ? "Even" : "Odd";
+}
+console.log(isEven(5));
+
+// Task 5
+function square(num) {
+  return num * num;
+}
+console.log(square(4));
+
+// Task 6
+function largest(a, b, c) {
+  return Math.max(a, b, c);
+}
+console.log(largest(5, 10, 3));
+
+// Task 7
+function userInfo(name, age = 18) {
+  console.log(name, age);
+}
+userInfo("Alice");
+
+// Task 8
+function fullName(first, last) {
+  return `${first} ${last}`;
+}
+console.log(fullName("John", "Doe"));
+
+
+// ================= 🟢 Section 2: Return & Scope =================
+
+// Task 9
+function multiply(a, b, c) {
+  return a * b * c;
+}
+console.log(multiply(2, 3, 4));
+
+// Task 10
+function scopeDemo() {
+  if (true) {
+    var a = 10;
+    let b = 20;
+    const c = 30;
+    console.log(b, c); // accessible here
+  }
+  console.log(a); // works
+}
+scopeDemo();
+
+// Task 11
+function outer() {
+  function inner() {
+    console.log("Inner function");
+  }
+  inner();
+}
+outer();
+
+// Task 12
+let globalVar = "I am global";
+function testGlobal() {
+  console.log(globalVar);
+}
+testGlobal();
+
+// Task13 
+(Uncomment to see error)
+{
+  let x = 100;
+}
+console.log(x);
+
+// Task 14 Hoisting
+console.log(xVar); 
+var xVar = 5;
+
+
+
+
+// Section 3: Function Types
+
+//Task 15
+const greet = function() {
+  console.log("Hello!");
+};
+greet();
+
+// Task 16
+const greetArrow = () => {
+  console.log("Hello Arrow!");
+};
+greetArrow();
+
+// Task 17
+const sum = (a, b) => a + b;
+console.log(sum(5, 6));
+
+// Task 18
+const multiplyExp = function(a, b) {
+  return a * b;
+};
+console.log(multiplyExp(3, 4));
+
+// Task 19
+function normalFunc() {
+  console.log("Normal this:", this);
+}
+const arrowFunc = () => {
+  console.log("Arrow this:", this);
+};
+normalFunc();
+arrowFunc();
+
+// Task 20 IIFE
+(function() {
+  console.log("Executed immediately");
+})();
+
+
+//  Section 4: Callback & HOF 
+
+// Task 21
+function execute(callback) {
+  callback();
+}
+execute(() => console.log("Callback executed"));
+
+// Task 22
+function calc(a, b, operation) {
+  return operation(a, b);
+}
+const addFn = (a, b) => a + b;
+console.log(calc(5, 3, addFn));
+
+// Task 23
+function message(name, callback) {
+  console.log("Hi " + name);
+  callback();
+}
+message("John", () => console.log("Welcome!"));
+
+// Task 24
+function delay(callback) {
+  setTimeout(callback, 1000);
+}
+delay(() => console.log("Delayed execution"));
+
+// Task 25
+function customMap(arr, callback) {
+  let result = [];
+  for (let i = 0; i < arr.length; i++) {
+    result.push(callback(arr[i]));
+  }
+  return result;
+}
+console.log(customMap([1, 2, 3], x => x * 2));
+
+
+// Section 5: Currying
+
+// Task 26
+function addCurry(a) {
+  return b => c => a + b + c;
+}
+console.log(addCurry(1)(2)(3));
+
+// Task 27
+const multiplyCurry = a => b => c => a * b * c;
+console.log(multiplyCurry(2)(3)(4));
+
+// Task 28
+const greetCurry = greeting => name => message =>
+  `${greeting} ${name}, ${message}`;
+console.log(greetCurry("Hello")("John")("Good Morning"));
+
+
+//  Section 6: Generator
+
+//Task 29
+function* messages() {
+  yield "Hello";
+  yield "How are you?";
+  yield "Goodbye";
+}
+
+// Task 30
+for (let msg of messages()) {
+  console.log(msg);
+}
+
+// Task 31 (limited usage)
+function* numbers() {
+  let i = 1;
+  while (true) {
+    yield i++;
+  }
+}
+const gen = numbers();
+console.log(gen.next().value);
+console.log(gen.next().value);
+
+
+//  Section 7: Spread 
+
+//Task 32
+let arr1 = [1, 2];
+let arr2 = [3, 4];
+console.log([...arr1, ...arr2]);
+
+// Task 33
+let obj = { name: "John", age: 20 };
+let newObj = { ...obj, age: 25 };
+console.log(newObj);
+
+// Task 34
+console.log([...arr1, ...arr2, 5, 6]);
+
+
+// Section 8: Rest 
+
+//Task 35
+function sumAll(...nums) {
+  return nums.reduce((acc, val) => acc + val, 0);
+}
+console.log(sumAll(1, 2, 3, 4));
+
+// Task 36
+function showArgs(a, b, ...rest) {
+  console.log(rest);
+}
+showArgs(1, 2, 3, 4, 5);
+
+// Task 37
+function maxVal(...nums) {
+  return Math.max(...nums);
+}
+console.log(maxVal(5, 10, 2));
+
+
+//  Section 9: Switch 
+
+// Task 38
+function getDay(day) {
+  switch(day) {
+    case 1: return "Monday";
+    case 2: return "Tuesday";
+    case 3: return "Wednesday";
+    case 4: return "Thursday";
+    case 5: return "Friday";
+    case 6: return "Saturday";
+    case 7: return "Sunday";
+    default: return "Invalid";
+  }
+}
+console.log(getDay(3));
+
+//Task 39
+function calculator(a, b, op) {
+  switch(op) {
+    case '+': return a + b;
+    case '-': return a - b;
+    case '*': return a * b;
+    case '/': return a / b;
+    default: return "Invalid operation";
+  }
+}
+console.log(calculator(10, 5, "*"));
+
+// Task 40
+function grade(score) {
+  if (score >= 90) return "A";
+  else if (score >= 75) return "B";
+  else if (score >= 50) return "C";
+  else return "Fail";
+}
+console.log(grade(82));
+</script>
+</body>
+</html>
